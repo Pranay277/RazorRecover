@@ -19,7 +19,7 @@ All notable changes to RazorRecover are documented in this file.
 Backend vertical slice, read APIs, and merchant dashboard.
 
 ### Added
-- **Project scaffold**: documented directory structure (`src/`, `docker/`, `scripts/`, `tests/`, `docs/`), CI/deploy workflow placeholders, and local tooling.
+- **Project scaffold**: established the initial project structure across `src/`, `docker/`, `scripts/`, `tests/`, and `docs/`, along with the development tooling.
 - **Database setup**: PostgreSQL persistence with SQLAlchemy ORM models (`Transaction`, `Customer`, `Merchant`, `Policy`, `RecoveryDecision`, `RecoveryAttempt`, `AuditLog`) and Alembic migrations (`initial schema`, `add transaction payment fields`).
 - **Synthetic payment data pipeline**: seeded, reproducible generation of merchants, customers, and failed transactions with realistic failure categories, plus CLI persistence (`scripts/generate_synthetic_data.py`).
 - **ML risk and recovery models**: explicit no-leakage feature builder, scikit-learn logistic-regression risk and recovery models, training/evaluation flow with metrics, and joblib artifact save/load (`scripts/train_ml_models.py`).
