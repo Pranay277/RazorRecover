@@ -216,7 +216,7 @@ pie showData
 
 ```mermaid
 xychart-beta
-    title Risk-score distribution (synthetic demo data)
+    title "Risk-score distribution (synthetic demo data)"
     x-axis "Risk band" ["0.0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
     y-axis "Share of transactions (%)" 0 --> 40
     bar [34, 27, 19, 13, 7]
