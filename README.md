@@ -98,7 +98,7 @@ The allowed actions the agent may recommend are: `RETRY_NOW`, `DELAYED_RETRY`, `
 
 ## Visual overview
 
-These are **Mermaid** diagrams — text-defined charts rendered directly by GitHub, so they stay in version control and cannot drift from the code. The two data charts use illustrative values from the synthetic demo dataset, not production metrics.
+These are **Mermaid** diagrams — text-defined charts rendered directly by GitHub, so they stay in version control and are reviewable in a diff. The two data charts use illustrative values from the synthetic demo dataset, not production metrics.
 
 ### Decision sequence
 
@@ -206,7 +206,7 @@ erDiagram
 
 ```mermaid
 pie showData
-    title Shield outcomes (synthetic demo data)
+    title "Shield outcomes (synthetic demo data)"
     "ALLOW" : 62
     "REVIEW" : 24
     "BLOCK" : 14
@@ -216,7 +216,7 @@ pie showData
 
 ```mermaid
 xychart-beta
-    title Risk-score distribution (synthetic demo data)
+    title "Risk-score distribution (synthetic demo data)"
     x-axis "Risk band" ["0.0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
     y-axis "Share of transactions (%)" 0 --> 40
     bar [34, 27, 19, 13, 7]
@@ -259,7 +259,7 @@ flowchart TD
     AUDIT --> DASH[Merchant Dashboard Read APIs]
     DASH --> UI[React Dashboard]
 
-    subgraph async[Optional Async Path (Redis + Celery)]
+    subgraph async["Optional Async Path - Redis + Celery"]
         API -->|enqueue| Q[Recovery Task Queue]
         Q --> W[Celery Worker]
         W --> CTX
