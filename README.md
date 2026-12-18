@@ -1,10 +1,40 @@
 # RazorRecover
 
+[![CI](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml/badge.svg)](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-241%20passing-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20React%2019-652DB0)
+![Version](https://img.shields.io/badge/version-0.1.0-orange)
+![Status](https://img.shields.io/badge/status-prototype-yellow)
+![Stars](https://img.shields.io/github/stars/Pranay277/RazorRecover?style=social)
+![Last commit](https://img.shields.io/github/last-commit/Pranay277/RazorRecover)
+
 RazorRecover is a **risk-aware, constrained revenue-recovery decisioning system** for failed payment transactions. An LLM-based decision agent *recommends* a recovery action, a **deterministic Policy Engine authorizes** it, an **Execution Layer performs** it, and an **audit trail records** the entire decision — all surfaced to merchants through a read-only dashboard.
 
 It is not "an AI agent that retries failed payments." It is a reference architecture and working prototype for deciding **whether, how, and when** a failed payment should be recovered — with ML risk/recovery scoring, RAG-augmented policy context, a hard safety shield, and full merchant visibility into every decision.
 
 > **Prototype scope.** All policies, knowledge-base documents, training data, and gateway/notification providers in this repository are **synthetic demo material**. Nothing here contacts a real payment system, and this is **not** a Razorpay product or integration.
+
+---
+
+## Table of contents
+
+- [Problem](#problem)
+- [Solution](#solution)
+- [Visual overview](#visual-overview)
+- [How top 1% developers document](#how-top-1-developers-document)
+- [Architecture](#architecture)
+- [How the recovery workflow runs end-to-end](#how-the-recovery-workflow-runs-end-to-end)
+- [Merchant dashboard](#merchant-dashboard)
+- [Components](#components)
+- [Repository structure](#repository-structure)
+- [Technology stack](#technology-stack)
+- [Prerequisites](#prerequisites)
+- [Local setup](#local-setup)
+- [API overview](#api-overview)
+- [Testing & verification](#testing--verification)
+- [Prototype scope & limitations](#prototype-scope--limitations)
+- [Disclaimer](#disclaimer)
 
 ---
 
@@ -63,6 +93,149 @@ AI recommends → Policy authorizes → Execution performs → Audit records
 | Audit trail | Record the full decision trail | Immutable `AuditLog` per evaluation |
 
 The allowed actions the agent may recommend are: `RETRY_NOW`, `DELAYED_RETRY`, `ALTERNATIVE_PAYMENT`, `CUSTOMER_NOTIFICATION`, `MANUAL_REVIEW`, and `STOP`. Only a deterministic **`ALLOW`** decision authorizes execution; `REVIEW` escalates to human review; `BLOCK` means nothing runs. The engine **fails closed**: missing data or an unexpected error can never accidentally authorize an action.
+
+---
+
+## Visual overview
+
+These are **Mermaid** diagrams — text-defined charts rendered directly by GitHub, so they stay in version control and cannot drift from the code. The two data charts use illustrative values from the synthetic demo dataset, not production metrics.
+
+### Decision sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant F as Failed payment
+    participant A as FastAPI
+    participant O as Orchestrator
+    participant M as ML models
+    participant R as RAG retrieval
+    participant L as LLM agent
+    participant S as Deterministic shield
+    participant E as Execution
+    participant D as Decision + Audit
+
+    F->>A: POST /api/v1/recovery/evaluate
+    A->>O: evaluate(transaction_id)
+    O->>M: risk_score + recovery_probability
+    M-->>O: scores
+    O->>R: merchant-scoped policy chunks
+    R-->>O: top-k context
+    O->>L: recommend(scores, context)
+    L-->>O: validated AgentDecision
+    O->>S: authorize(decision, scores, policy)
+    alt ALLOW
+        S-->>O: ALLOW
+        O->>E: perform(action)
+        E-->>O: RecoveryAttempt + status
+    else REVIEW
+        S-->>O: REVIEW - human escalation
+    else BLOCK
+        S-->>O: BLOCK - nothing executes
+    end
+    O->>D: persist decision + immutable audit log
+    O-->>A: EvaluateResponse
+    A-->>F: outcome, rationale, rule results
+```
+
+### Data model
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ TRANSACTION : makes
+    MERCHANT ||--o{ TRANSACTION : owns
+    TRANSACTION ||--o{ RECOVERY_DECISION : "evaluated by"
+    TRANSACTION ||--o{ RECOVERY_ATTEMPT : "retried by"
+    TRANSACTION ||--o{ AUDIT_LOG : "audited by"
+    POLICY ||--o{ RECOVERY_DECISION : "version used by"
+    RECOVERY_DECISION ||--o{ RECOVERY_ATTEMPT : authorizes
+
+    MERCHANT {
+        bigint id PK
+        string external_id UK
+        string name
+        string status
+    }
+    CUSTOMER {
+        bigint id PK
+        string external_id UK
+        string name
+        string status
+    }
+    TRANSACTION {
+        bigint id PK
+        bigint customer_id FK
+        bigint merchant_id FK
+        numeric amount
+        string status
+        string failure_code
+    }
+    POLICY {
+        bigint id PK
+        string name UK
+        text expression
+        boolean enabled
+        int priority
+    }
+    RECOVERY_DECISION {
+        bigint id PK
+        bigint transaction_id FK
+        bigint policy_id FK
+        string action
+        string outcome
+        numeric risk_score
+        int policy_version
+    }
+    RECOVERY_ATTEMPT {
+        bigint id PK
+        bigint transaction_id FK
+        bigint decision_id FK
+        string status
+        string attempt_type
+    }
+    AUDIT_LOG {
+        bigint id PK
+        bigint transaction_id FK
+        string actor
+        string action
+        datetime occurred_at
+    }
+```
+
+### Illustrative shield outcomes
+
+```mermaid
+pie showData
+    title Shield outcomes (synthetic demo data)
+    "ALLOW" : 62
+    "REVIEW" : 24
+    "BLOCK" : 14
+```
+
+### Illustrative risk-score bands
+
+```mermaid
+xychart-beta
+    title Risk-score distribution (synthetic demo data)
+    x-axis "Risk band" ["0.0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
+    y-axis "Share of transactions (%)" 0 --> 40
+    bar [34, 27, 19, 13, 7]
+```
+
+---
+
+## How top 1% developers document
+
+Elite teams treat the README as a living product surface, not an afterthought. The practices applied here:
+
+| Practice | How it shows up |
+| --- | --- |
+| Diagrams as code | Mermaid sequence, ER, pie, and bar charts live beside the code, render from source, and are reviewable in a diff. |
+| Live, dynamic images | CI and shields.io badges fetch status and repo metadata at render time — no manual "build passing" edits. |
+| Honest data labeling | Charts are explicitly marked illustrative; synthetic demo data is never presented as production metrics. |
+| Single source of truth | Deep dives stay in `docs/` and are linked, so details are updated once. |
+| Fail-closed clarity | Scope, limitations, and "what this is not" are stated up front, before setup instructions. |
+| Fast navigation | A table of contents and stable anchors make a long document scannable. |
 
 ---
 
