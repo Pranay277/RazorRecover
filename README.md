@@ -1,19 +1,29 @@
 # RazorRecover
 
+<div align="center">
+
+<img src="https://img.shields.io/badge/RazorRecover-Built%20for%20Razor%20Buildathon-305EFF?style=for-the-badge&logo=razorpay&logoColor=white" alt="RazorRecover - Built for Razor Buildathon">
+<img src="https://img.shields.io/badge/Theme-Razorpay%20Blue-192839?style=for-the-badge" alt="Theme - Razorpay Blue">
+
+</div>
+
 [![CI](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml/badge.svg)](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-241%20passing-brightgreen)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20React%2019-652DB0)
-![Version](https://img.shields.io/badge/version-0.1.0-orange)
-![Status](https://img.shields.io/badge/status-prototype-yellow)
-![Stars](https://img.shields.io/github/stars/Pranay277/RazorRecover?style=social)
-![Last commit](https://img.shields.io/github/last-commit/Pranay277/RazorRecover)
+![Tests](https://img.shields.io/badge/tests-241%20passing-305EFF)
+![Python](https://img.shields.io/badge/Python-3.10%2B-192839?logo=python&logoColor=white)
+![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20React%2019-0099FF)
+![Version](https://img.shields.io/badge/version-0.1.0-305EFF)
+![Status](https://img.shields.io/badge/status-prototype-8794A7)
+![Razorpay](https://img.shields.io/badge/Razorpay-305EFF?logo=razorpay&logoColor=white)
+![Stars](https://img.shields.io/github/stars/Pranay277/RazorRecover?style=social&color=192839)
+![Last commit](https://img.shields.io/github/last-commit/Pranay277/RazorRecover?color=192839)
 
 RazorRecover is a **risk-aware, constrained revenue-recovery decisioning system** for failed payment transactions. An LLM-based decision agent *recommends* a recovery action, a **deterministic Policy Engine authorizes** it, an **Execution Layer performs** it, and an **audit trail records** the entire decision — all surfaced to merchants through a read-only dashboard.
 
 It is not "an AI agent that retries failed payments." It is a reference architecture and working prototype for deciding **whether, how, and when** a failed payment should be recovered — with ML risk/recovery scoring, RAG-augmented policy context, a hard safety shield, and full merchant visibility into every decision.
 
 > **Prototype scope.** All policies, knowledge-base documents, training data, and gateway/notification providers in this repository are **synthetic demo material**. Nothing here contacts a real payment system, and this is **not** a Razorpay product or integration.
+
+> **Visual theme.** This README uses Razorpay's blue palette for its badges and diagrams: primary blue `#305EFF`, navy `#192839`, sky blue `#0099FF`, and slate blue `#8794A7`. This is an unofficial theme for a Razor Buildathon project and does not imply affiliation with Razorpay.
 
 ---
 
@@ -103,6 +113,7 @@ These are **Mermaid** diagrams — text-defined charts rendered directly by GitH
 ### Decision sequence
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","actorBkg":"#192839","actorBorder":"#305EFF","actorTextColor":"#FFFFFF","actorLineColor":"#0099FF","signalColor":"#0099FF","signalTextColor":"#FFFFFF","labelBoxBkgColor":"#192839","labelBoxBorderColor":"#305EFF","labelTextColor":"#FFFFFF","loopTextColor":"#FFFFFF","noteBkgColor":"#305EFF","noteBorderColor":"#0099FF","noteTextColor":"#FFFFFF"}}}%%
 sequenceDiagram
     autonumber
     participant F as Failed payment
@@ -141,6 +152,7 @@ sequenceDiagram
 ### Data model
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","attributeBackgroundColorOdd":"#192839","attributeBackgroundColorEven":"#203553"}}}%%
 erDiagram
     CUSTOMER ||--o{ TRANSACTION : makes
     MERCHANT ||--o{ TRANSACTION : owns
@@ -205,6 +217,7 @@ erDiagram
 ### Illustrative shield outcomes
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#192839","pie1":"#305EFF","pie2":"#0099FF","pie3":"#8794A7","pieTitleTextColor":"#FFFFFF","pieSectionTextColor":"#FFFFFF","pieLegendTextColor":"#FFFFFF","pieStrokeColor":"#192839","fontFamily":"Inter, sans-serif"}}}%%
 pie showData
     title "Shield outcomes (synthetic demo data)"
     "ALLOW" : 62
@@ -215,6 +228,7 @@ pie showData
 ### Illustrative risk-score bands
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"backgroundColor":"#192839","titleColor":"#FFFFFF","dataLabelColor":"#FFFFFF","legendTextColor":"#FFFFFF","xAxisLabelColor":"#FFFFFF","xAxisTitleColor":"#FFFFFF","xAxisTickColor":"#8794A7","xAxisLineColor":"#305EFF","yAxisLabelColor":"#FFFFFF","yAxisTitleColor":"#FFFFFF","yAxisTickColor":"#8794A7","yAxisLineColor":"#305EFF","plotColorPalette":"#305EFF,#0099FF,#8794A7","fontFamily":"Inter, sans-serif"}}}%%
 xychart-beta
     title "Risk-score distribution (synthetic demo data)"
     x-axis "Risk band" ["0.0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
@@ -242,6 +256,7 @@ Elite teams treat the README as a living product surface, not an afterthought. T
 ## Architecture
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","clusterBkg":"#203553","clusterBorder":"#305EFF","edgeLabelBackground":"#192839"}}}%%
 flowchart TD
     P[Failed Payment / Transaction] --> API[FastAPI API]
     API --> CTX[Context Assembly]
