@@ -243,24 +243,32 @@ xychart-beta
 %%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","clusterBkg":"#203553","clusterBorder":"#305EFF","edgeLabelBackground":"#192839"}}}%%
 flowchart TD
     P[Failed Payment / Transaction] --> API[FastAPI API]
+
     API --> CTX[Context Assembly]
+
     CTX --> ML[ML Risk + Recovery Prediction]
     CTX --> RAG[RAG Policy Retrieval]
+
     ML --> AGENT[LLM Decision Agent]
     RAG --> AGENT
+
     AGENT --> SHIELD[Deterministic Shield / Policy Engine]
+
     SHIELD -->|ALLOW| EXEC[Execution Layer]
     SHIELD -->|REVIEW| REVIEW[Manual Review Escalation]
     SHIELD -->|BLOCK| BLOCK[No Execution]
+
     EXEC --> AUDIT[Decision + Audit Persistence]
     REVIEW --> AUDIT
     BLOCK --> AUDIT
+
     AUDIT --> DASH[Merchant Dashboard Read APIs]
     DASH --> UI[React Dashboard]
 
-    subgraph async["Optional Async Path - Redis + Celery"]
+    subgraph async_path["Optional Async Path — Redis + Celery"]
         API -->|enqueue| Q[Recovery Task Queue]
-        Q --> W[Celery Worker]
+        Q -->|broker| REDIS[Redis]
+        REDIS --> W[Celery Worker]
         W --> CTX
     end
 ```
