@@ -32,7 +32,6 @@ It is not "an AI agent that retries failed payments." It is a reference architec
 - [Problem](#problem)
 - [Solution](#solution)
 - [Visual overview](#visual-overview)
-- [How top 1% developers document](#how-top-1-developers-document)
 - [Architecture](#architecture)
 - [How the recovery workflow runs end-to-end](#how-the-recovery-workflow-runs-end-to-end)
 - [Merchant dashboard](#merchant-dashboard)
@@ -235,21 +234,6 @@ xychart-beta
     y-axis "Share of transactions (%)" 0 --> 40
     bar [34, 27, 19, 13, 7]
 ```
-
----
-
-## How top 1% developers document
-
-Elite teams treat the README as a living product surface, not an afterthought. The practices applied here:
-
-| Practice | How it shows up |
-| --- | --- |
-| Diagrams as code | Mermaid sequence, ER, pie, and bar charts live beside the code, render from source, and are reviewable in a diff. |
-| Live, dynamic images | CI and shields.io badges fetch status and repo metadata at render time — no manual "build passing" edits. |
-| Honest data labeling | Charts are explicitly marked illustrative; synthetic demo data is never presented as production metrics. |
-| Single source of truth | Deep dives stay in `docs/` and are linked, so details are updated once. |
-| Fail-closed clarity | Scope, limitations, and "what this is not" are stated up front, before setup instructions. |
-| Fast navigation | A table of contents and stable anchors make a long document scannable. |
 
 ---
 
