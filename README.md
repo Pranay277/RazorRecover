@@ -1,21 +1,36 @@
-# RazorRecover
-
 <div align="center">
 
-<img src="https://img.shields.io/badge/RazorRecover-Built%20for%20Razor%20Buildathon-305EFF?style=for-the-badge&logo=razorpay&logoColor=white" alt="RazorRecover - Built for Razor Buildathon">
-<img src="https://img.shields.io/badge/Theme-Razorpay%20Blue-192839?style=for-the-badge" alt="Theme - Razorpay Blue">
+<!-- Animated Hero Banner -->
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:192839,50:305EFF,100:0099FF&height=220&section=header&text=RazorRecover&fontSize=72&fontColor=ffffff&fontAlignY=38&desc=Risk-aware%20revenue%20recovery%20decisioning&descAlignY=58&descSize=20&animation=fadeIn" width="100%" alt="RazorRecover - risk-aware revenue recovery decisioning" />
+
+<!-- Typing Headline -->
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=26&duration=3000&pause=900&color=305EFF&center=true&vCenter=true&width=850&lines=AI%20recommends%20%E2%80%A2%20Policy%20authorizes;Deterministic%20shield%20for%20failed%20payments;ML%20%2B%20RAG%20%2B%20LLM%20%2B%20Audit%20in%20one%20pipeline;Built%20for%20Razor%20Buildathon" alt="Typing SVG" />
+</a>
+
+<!-- Status Badges -->
+<p>
+  <a href="https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Pranay277/RazorRecover/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0f172a&color=305EFF&logo=github&logoColor=white" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Status-Prototype-305EFF?style=for-the-badge&labelColor=0f172a&logo=razorpay&logoColor=white" alt="Status - Prototype" />
+  <img src="https://img.shields.io/badge/Python-3.10%2B-192839?style=for-the-badge&labelColor=0f172a&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/FastAPI-API-0099FF?style=for-the-badge&labelColor=0f172a&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-19-087EA4?style=for-the-badge&labelColor=0f172a&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tests-241%20passing-305EFF?style=for-the-badge&labelColor=0f172a&logo=pytest&logoColor=white" alt="241 tests passing" />
+</p>
+
+<p>
+  <a href="#-problem"><img src="https://img.shields.io/badge/🧭_Problem-192839?style=flat-square&color=192839" /></a>
+  <a href="#-solution"><img src="https://img.shields.io/badge/✨_Solution-192839?style=flat-square&color=192839" /></a>
+  <a href="#-visual-overview"><img src="https://img.shields.io/badge/📊_Visuals-192839?style=flat-square&color=192839" /></a>
+  <a href="#-architecture"><img src="https://img.shields.io/badge/🏗️_Architecture-192839?style=flat-square&color=192839" /></a>
+  <a href="#-merchant-dashboard"><img src="https://img.shields.io/badge/🖥️_Dashboard-192839?style=flat-square&color=192839" /></a>
+  <a href="#-quick-start"><img src="https://img.shields.io/badge/🚀_Quick_Start-192839?style=flat-square&color=192839" /></a>
+  <a href="#-live-project-metrics"><img src="https://img.shields.io/badge/📈_Metrics-192839?style=flat-square&color=192839" /></a>
+</p>
 
 </div>
 
-[![CI](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml/badge.svg)](https://github.com/Pranay277/RazorRecover/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-241%20passing-305EFF)
-![Python](https://img.shields.io/badge/Python-3.10%2B-192839?logo=python&logoColor=white)
-![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20React%2019-0099FF)
-![Version](https://img.shields.io/badge/version-0.1.0-305EFF)
-![Status](https://img.shields.io/badge/status-prototype-8794A7)
-![Razorpay](https://img.shields.io/badge/Razorpay-305EFF?logo=razorpay&logoColor=white)
-![Stars](https://img.shields.io/github/stars/Pranay277/RazorRecover?style=social&color=192839)
-![Last commit](https://img.shields.io/github/last-commit/Pranay277/RazorRecover?color=192839)
+---
 
 RazorRecover is a **risk-aware, constrained revenue-recovery decisioning system** for failed payment transactions. An LLM-based decision agent *recommends* a recovery action, a **deterministic Policy Engine authorizes** it, an **Execution Layer performs** it, and an **audit trail records** the entire decision — all surfaced to merchants through a read-only dashboard.
 
@@ -23,31 +38,32 @@ It is not "an AI agent that retries failed payments." It is a reference architec
 
 > **Prototype scope.** All policies, knowledge-base documents, training data, and gateway/notification providers in this repository are **synthetic demo material**. Nothing here contacts a real payment system, and this is **not** a Razorpay product or integration.
 
-> **Visual theme.** This README uses Razorpay's blue palette for its badges and diagrams: primary blue `#305EFF`, navy `#192839`, sky blue `#0099FF`, and slate blue `#8794A7`. This is an unofficial theme for a Razor Buildathon project and does not imply affiliation with Razorpay.
+> **Visual theme.** This README uses Razorpay's blue palette for its banners and badges: primary blue `#305EFF`, navy `#192839`, and sky blue `#0099FF`. Diagrams use GitHub's default Mermaid styling for readability. This is an unofficial theme for a Razor Buildathon project and does not imply affiliation with Razorpay.
 
 ---
 
 ## Table of contents
 
-- [Problem](#problem)
-- [Solution](#solution)
-- [Visual overview](#visual-overview)
-- [Architecture](#architecture)
-- [How the recovery workflow runs end-to-end](#how-the-recovery-workflow-runs-end-to-end)
-- [Merchant dashboard](#merchant-dashboard)
-- [Components](#components)
-- [Repository structure](#repository-structure)
-- [Technology stack](#technology-stack)
-- [Prerequisites](#prerequisites)
-- [Local setup](#local-setup)
-- [API overview](#api-overview)
-- [Testing & verification](#testing--verification)
-- [Prototype scope & limitations](#prototype-scope--limitations)
-- [Disclaimer](#disclaimer)
+- [🧭 Problem](#-problem)
+- [✨ Solution](#-solution)
+- [📊 Visual overview](#-visual-overview)
+- [🏗️ Architecture](#-architecture)
+- [⚙️ How the recovery workflow runs end-to-end](#-how-the-recovery-workflow-runs-end-to-end)
+- [🖥️ Merchant dashboard](#-merchant-dashboard)
+- [🧩 Components](#-components)
+- [📁 Repository structure](#-repository-structure)
+- [🛠️ Technology stack](#-technology-stack)
+- [📋 Prerequisites](#-prerequisites)
+- [🚀 Quick start](#-quick-start)
+- [🔌 API overview](#-api-overview)
+- [✅ Testing & verification](#-testing--verification)
+- [⚠️ Prototype scope & limitations](#-prototype-scope--limitations)
+- [📈 Live project metrics](#-live-project-metrics)
+- [📄 Disclaimer](#-disclaimer)
 
 ---
 
-## Problem
+## 🧭 Problem
 
 Payments fail for many reasons — insufficient funds, bank declines, authentication failures, network timeouts, gateway errors, and expired cards. Revenue recovery after a failure is tricky:
 
@@ -60,7 +76,7 @@ A recovery system therefore needs more than a retry loop. It needs **risk assess
 
 ---
 
-## Solution
+## ✨ Solution
 
 RazorRecover treats recovery as a **decision pipeline with a hard safety boundary**. An AI agent alone never executes anything — its output is only a *recommendation* that a deterministic engine must authorize.
 
@@ -103,16 +119,24 @@ AI recommends → Policy authorizes → Execution performs → Audit records
 
 The allowed actions the agent may recommend are: `RETRY_NOW`, `DELAYED_RETRY`, `ALTERNATIVE_PAYMENT`, `CUSTOMER_NOTIFICATION`, `MANUAL_REVIEW`, and `STOP`. Only a deterministic **`ALLOW`** decision authorizes execution; `REVIEW` escalates to human review; `BLOCK` means nothing runs. The engine **fails closed**: missing data or an unexpected error can never accidentally authorize an action.
 
+<details>
+<summary><b>🔬 Go deeper — why the shield is deterministic</b></summary>
+
+<br />
+
+The LLM never executes anything. Its recommendation is structurally validated, then checked by 11 pure-Python rules against the transaction context and the active policy version. If a required input is missing or a rule raises, the engine **fails closed** — no `ALLOW`, no execution. Every rule result, the policy version, the scores, and the execution status are written to an immutable `AuditLog` row so the decision can be reconstructed later.
+
+</details>
+
 ---
 
-## Visual overview
+## 📊 Visual overview
 
 These are **Mermaid** diagrams — text-defined charts rendered directly by GitHub, so they stay in version control and are reviewable in a diff. The two data charts use illustrative values from the synthetic demo dataset, not production metrics.
 
 ### Decision sequence
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","actorBkg":"#192839","actorBorder":"#305EFF","actorTextColor":"#FFFFFF","actorLineColor":"#0099FF","signalColor":"#0099FF","signalTextColor":"#FFFFFF","labelBoxBkgColor":"#192839","labelBoxBorderColor":"#305EFF","labelTextColor":"#FFFFFF","loopTextColor":"#FFFFFF","noteBkgColor":"#305EFF","noteBorderColor":"#0099FF","noteTextColor":"#FFFFFF"}}}%%
 sequenceDiagram
     autonumber
     participant F as Failed payment
@@ -151,7 +175,6 @@ sequenceDiagram
 ### Data model
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","attributeBackgroundColorOdd":"#192839","attributeBackgroundColorEven":"#203553"}}}%%
 erDiagram
     CUSTOMER ||--o{ TRANSACTION : makes
     MERCHANT ||--o{ TRANSACTION : owns
@@ -216,7 +239,6 @@ erDiagram
 ### Illustrative shield outcomes
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"background":"#192839","pie1":"#305EFF","pie2":"#0099FF","pie3":"#8794A7","pieTitleTextColor":"#FFFFFF","pieSectionTextColor":"#FFFFFF","pieLegendTextColor":"#FFFFFF","pieStrokeColor":"#192839","fontFamily":"Inter, sans-serif"}}}%%
 pie showData
     title "Shield outcomes (synthetic demo data)"
     "ALLOW" : 62
@@ -227,7 +249,6 @@ pie showData
 ### Illustrative risk-score bands
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"backgroundColor":"#192839","titleColor":"#FFFFFF","dataLabelColor":"#FFFFFF","legendTextColor":"#FFFFFF","xAxisLabelColor":"#FFFFFF","xAxisTitleColor":"#FFFFFF","xAxisTickColor":"#8794A7","xAxisLineColor":"#305EFF","yAxisLabelColor":"#FFFFFF","yAxisTitleColor":"#FFFFFF","yAxisTickColor":"#8794A7","yAxisLineColor":"#305EFF","plotColorPalette":"#305EFF,#0099FF,#8794A7","fontFamily":"Inter, sans-serif"}}}%%
 xychart-beta
     title "Risk-score distribution (synthetic demo data)"
     x-axis "Risk band" ["0.0-0.2", "0.2-0.4", "0.4-0.6", "0.6-0.8", "0.8-1.0"]
@@ -237,10 +258,9 @@ xychart-beta
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"background":"#192839","primaryColor":"#192839","primaryTextColor":"#FFFFFF","primaryBorderColor":"#305EFF","lineColor":"#0099FF","secondaryColor":"#305EFF","tertiaryColor":"#0099FF","fontFamily":"Inter, sans-serif","textColor":"#FFFFFF","mainBkg":"#192839","nodeBorder":"#305EFF","clusterBkg":"#203553","clusterBorder":"#305EFF","edgeLabelBackground":"#192839"}}}%%
 flowchart TD
     P[Failed Payment / Transaction] --> API[FastAPI API]
     API --> CTX[Context Assembly]
@@ -271,7 +291,7 @@ Read more: [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.
 
 ---
 
-## How the recovery workflow runs end-to-end
+## ⚙️ How the recovery workflow runs end-to-end
 
 One evaluation of a failed transaction runs nine steps against the persisted record:
 
@@ -291,7 +311,7 @@ Both the synchronous endpoint (`POST /api/v1/recovery/evaluate`) and the asynchr
 
 ---
 
-## Merchant dashboard
+## 🖥️ Merchant dashboard
 
 A React 19 + Vite + TypeScript SPA (`frontend/`) consumes the read APIs through a typed client. It reads persisted data only; the only action it can trigger is enqueuing an evaluation (which the backend still owns).
 
@@ -306,7 +326,7 @@ Read more: [`frontend/README.md`](frontend/README.md).
 
 ---
 
-## Components
+## 🧩 Components
 
 | Path | Responsibility |
 | --- | --- |
@@ -328,7 +348,7 @@ Read more: [`frontend/README.md`](frontend/README.md).
 
 ---
 
-## Repository structure
+## 📁 Repository structure
 
 ```
 razorrecover/
@@ -364,7 +384,7 @@ razorrecover/
 
 ---
 
-## Technology stack
+## 🛠️ Technology stack
 
 | Concern | Choice |
 | --- | --- |
@@ -379,9 +399,21 @@ razorrecover/
 | Frontend | React 19, Vite, TypeScript, react-router |
 | Tests | pytest (in-memory SQLite unit tests; PostgreSQL/Qdrant integration tests that skip when unavailable) |
 
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,fastapi,react,postgresql,redis,docker&theme=dark&perline=6" alt="Python, FastAPI, React, PostgreSQL, Redis, Docker" />
+
+<br /><br />
+
+<img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white&labelColor=0f172a" alt="scikit-learn" />
+<img src="https://img.shields.io/badge/Qdrant-Vector%20DB-DC244C?style=for-the-badge&logo=qdrant&logoColor=white&labelColor=0f172a" alt="Qdrant" />
+<img src="https://img.shields.io/badge/Ollama-LLM-FFFFFF?style=for-the-badge&logo=ollama&logoColor=black&labelColor=0f172a" alt="Ollama" />
+
+</div>
+
 ---
 
-## Prerequisites
+## 📋 Prerequisites
 
 - Python 3.10+
 - Docker (for PostgreSQL and Qdrant)
@@ -391,7 +423,9 @@ razorrecover/
 
 ---
 
-## Local setup
+<a id="local-setup"></a>
+
+## 🚀 Quick start
 
 A `Makefile` provides convenience wrappers (`make install`, `make test`, `make run`, `make celery`, `make frontend-install`, `make frontend-typecheck`, `make frontend-build`, `make frontend-dev`). The steps below show the equivalent commands.
 
@@ -453,7 +487,7 @@ The dashboard runs at `http://localhost:5173` and calls the backend at `http://l
 
 ---
 
-## API overview
+## 🔌 API overview
 
 All routes are mounted under `/api/v1`. Full reference: [`docs/api/API.md`](docs/api/API.md).
 
@@ -472,7 +506,7 @@ All read endpoints (`/transactions`, `/summary`, `/audit`) are read-only by cont
 
 ---
 
-## Testing & verification
+## ✅ Testing & verification
 
 ```bash
 # Backend suite (unit + integration) from the repository root
@@ -490,7 +524,7 @@ Current status:
 
 ---
 
-## Prototype scope & limitations
+## ⚠️ Prototype scope & limitations
 
 This repository is a **working prototype**, built to demonstrate the architecture — not a production system:
 
@@ -507,6 +541,34 @@ Nothing in this project should be used against a live payment gateway.
 
 ---
 
-## Disclaimer
+## 📈 Live project metrics
+
+<div align="center">
+
+<img height="165em" src="https://github-readme-stats.vercel.app/api/pin/?username=Pranay277&repo=RazorRecover&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=305EFF&icon_color=0099FF" alt="RazorRecover repository card" />
+<img height="165em" src="https://github-readme-stats.vercel.app/api?username=Pranay277&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&bg_color=0f172a&title_color=305EFF&icon_color=0099FF" alt="GitHub stats" />
+
+<br />
+
+<img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Pranay277&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=305EFF&langs_count=8" alt="Top languages" />
+<img height="165em" src="https://github-readme-streak-stats.herokuapp.com/?user=Pranay277&theme=tokyonight&hide_border=true&background=0f172a&ring=305EFF&fire=0099FF&currStreakLabel=305EFF" alt="Contribution streak" />
+
+</div>
+
+---
+
+## 📄 Disclaimer
 
 All policies, knowledge-base documents, model training data, thresholds, and gateway/notification providers in this repository are synthetic demo material for the RazorRecover prototype. They are not real Razorpay policies, limits, or integrations, and nothing here contacts a real payment system.
+
+<br />
+
+<div align="center">
+
+### ⭐ If RazorRecover made the decision trail click, drop a star — it fuels the next recovery.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0099FF,50:305EFF,100:192839&height=140&section=footer&text=AI%20recommends%20%E2%80%A2%20Policy%20authorizes%20%E2%80%A2%20Audit%20records&fontSize=28&fontColor=ffffff&animation=fadeIn" width="100%" alt="AI recommends, Policy authorizes, Audit records" />
+
+<sub>Built for Razor Buildathon with ML, RAG, a deterministic shield, and a lot of synthetic transactions.</sub>
+
+</div>
